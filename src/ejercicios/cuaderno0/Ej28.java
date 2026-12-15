@@ -6,7 +6,7 @@ import java.util.List;
 public class Ej28 { 
 	public static void main(String[] args) throws Exception { 
 		long t0 = System.currentTimeMillis(); 
-		for (int i = 0; i < 3; i++) {                     // uno tras otro 
+		for (int i = 0; i < 160; i++) {                     // uno tras otro 
 			Lanzador.para("ejercicios.cuaderno0.Duerme", "2").start().waitFor(); 
 		} 
 		System.out.println("Secuencial: " 
@@ -14,7 +14,7 @@ public class Ej28 {
 
 		t0 = System.currentTimeMillis(); 
 		List<Process> hijos = new ArrayList<>(); 
-		for (int i = 0; i < 3; i++) {                     // lanzo los tres 
+		for (int i = 0; i < 160; i++) {                     // lanzo los tres 
 			hijos.add(Lanzador.para("ejercicios.cuaderno0.Duerme", "2").start()); 
 		} 
 		for (Process p : hijos) {                         // y luego espero 

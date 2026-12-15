@@ -15,6 +15,7 @@ public final class Lanzador {
                 .toString();
         String cp = Path.of(System.getProperty("java.class.path"))
                 .toAbsolutePath().toString();
+        System.out.println(java + " - " + cp);
         List<String> orden = new ArrayList<>();
         orden.add(java);
         orden.add("-cp");

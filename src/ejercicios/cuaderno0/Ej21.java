@@ -9,7 +9,7 @@ public class Ej21 {
                 .redirectOutput(ProcessBuilder.Redirect.INHERIT)
                 .start();
         BufferedWriter w = hijo.outputWriter();
-        w.write("hola");
+        w.write("1");
         w.newLine();
         // enviado, pero sin cerrar
         w.flush();                         

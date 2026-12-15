@@ -80,9 +80,11 @@ public class ComunicacionPadre {
             // Mandamos datos de forma interactiva desde el código del padre
             String[] mensajes = {"Primera frase de prueba", "PSP mola mucho", "SALIR"};
 
+            Scanner sc = new Scanner(System.in);
             for (String msg : mensajes) {
-                System.out.println("PADRE -> Enviando al hijo: " + msg);
-                escritor.write(msg + "\n");
+            	String linea = sc.nextLine(); 
+                System.out.println("PADRE -> Enviando al hijo: " + linea + msg);
+                escritor.write(linea + msg + "\n");
                 escritor.flush(); // ¡Obligatorio para vaciar el búfer!
 
                 // Leemos la respuesta inmediata del hijo
