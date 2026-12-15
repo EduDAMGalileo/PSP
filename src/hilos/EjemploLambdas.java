@@ -10,8 +10,7 @@ public class EjemploLambdas {
         Runnable tareaAnonima = new Runnable() {
             @Override
             public void run() {
-                System.out.println("1. [Clase anónima] Ejecutándose en: " 
-                        + Thread.currentThread().getName());
+                System.out.println("1. [Clase anónima] Ejecutándose en: "  + Thread.currentThread().getName());
             }
         };
         Thread hilo1 = new Thread(tareaAnonima, "Hilo-Anonimo");
@@ -24,8 +23,7 @@ public class EjemploLambdas {
         // ========================================================
         // Como Runnable solo tiene un método (run), Java sabe que () representa
         // los argumentos de run() y lo que va tras -> es el cuerpo del método.
-        Runnable tareaLambda = () -> System.out.println("2. [Lambda con variable] Ejecutándose en: " 
-                + Thread.currentThread().getName());
+        Runnable tareaLambda = () -> System.out.println("2. [Lambda con variable] Ejecutándose en: " + Thread.currentThread().getName());
 
         Thread hilo2 = new Thread(tareaLambda, "Hilo-Lambda");
         hilo2.start();
@@ -35,8 +33,7 @@ public class EjemploLambdas {
         // FORMA 3: Lambda directa (en línea, sin variable intermedia)
         // ========================================================
         // Esta es la forma más común en el día a día para tareas sencillas.
-        Thread hilo3 = new Thread(() -> System.out.println("3. [Lambda en línea] Ejecutándose en: " 
-                + Thread.currentThread().getName()), "Hilo-Directo");
+        Thread hilo3 = new Thread(() -> System.out.println("3. [Lambda en línea] Ejecutándose en: "  + Thread.currentThread().getName()), "Hilo-Directo");
         hilo3.start();
         hilo3.join();
 
